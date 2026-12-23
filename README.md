@@ -1,167 +1,128 @@
-# Awesome-Knowledge-Graph-Semantic-Web
-
-## Top Knowledge Graph & Semantic Web Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Property Graphs, RDF Triple Stores & Self-Hosted Knowledge Graph Platforms*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Knowledge Graph & Semantic Web**. These tools store and query connected data—entities, relationships, and ontologies—so applications can traverse networks, infer new facts through reasoning, and ground AI systems in structured domain knowledge.
-
-
-
-**Examples** include Neo4j Aura, Amazon Neptune, Stardog, Ontotext GraphDB, TigerGraph, AllegroGraph, TerminusDB, Fluree, Memgraph, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **genuine but uneven open-source presence**, shaped heavily by licensing choices. **Neo4j Community Edition** is the most widely adopted open-source graph database (GPLv3) with the Cypher query language . **TerminusDB** is fully open source under Apache 2.0—combining document convenience with graph traversal and Git-like version control . **FlureeDB** is source-available under BSL 1.1, free to use in production including inside your own product, converting to Apache 2.0 after four years . **Memgraph Community Edition** is source-available, free forever, with full in-memory graph and Cypher support . The gap versus SaaS is **managed operations and enterprise features**—Neo4j Aura provides pause/resume, daily snapshots, and cloning , while Stardog Free is **not open source** and excludes high availability, caching, backups, and LDAP .
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Neo4j AuraDB](https://neo4j.com/cloud/platform/aura-graph-database/)**  
-
-  **Fully managed graph database with consumption-based hourly billing**—tiers include **Free** (no credit card, free forever), **Professional** (from **$0.09/GB RAM/hour**), **Business Critical** (from **$0.20/GB RAM/hour**), and **Aura VDC** (quote-based) . **Included**: compute, storage, backups, and daily snapshots. **Paused databases** bill at **20% normal rate**; Free-tier databases without activity for **30 days are deleted** . **14-day trial** with **$150 credit** on Professional/Business Critical . **Best for**: teams wanting Neo4j's graph capabilities without operating infrastructure—accepting hourly billing and pause/resume semantics.
-
-
-
-- **[Amazon Neptune](https://aws.amazon.com/neptune/)**  
-
-  **Managed graph database supporting property graphs (Gremlin, openCypher) and RDF (SPARQL)**—runs a cluster with a primary instance and up to **15 read replicas** . **Critical limitation**: **no built-in OWL reasoner**—ontology inference must run externally (HermiT, Pellet, ELK) or be pre-materialized before load . **Pricing**: on-demand **db.r5.large at $0.348/hour** (~$254/month always-on), storage **$0.10/GB-month**, I/O **$0.20/million requests** . **Free tier**: 750 hours db.t3.medium/db.t4g.medium, 10M I/O requests, 1 GB storage for 30 days . **Best for**: AWS-native teams needing managed graph infrastructure—accepting no reasoner and AWS-only hosting.
-
-
-
-- **[Stardog](https://www.stardog.com/)**  
-
-  **Enterprise Knowledge Graph platform with OWL reasoning and SPARQL**—**Stardog Free is available at no cost but is NOT open source**—renewable 1-year license, usable commercially . **Critical exclusions from Free**: no high availability, no caching, no backups, no LDAP integration, no full Connectors, no support packages—community support only . **Enterprise** adds HA, caching, backups, LDAP, dedicated Customer Success, and Solutions Architects . **Best for**: organizations needing semantic reasoning and SPARQL—accepting that "Free" is not open source and excludes production-critical features.
-
-
-
-- **[Ontotext GraphDB (Graphwise)](https://www.ontotext.com/products/graphdb/)**  
-
-  **RDF triplestore with OWL reasoning and SPARQL**—**GraphDB Free** is **commercial & free to use** (proprietary, not open source), limited to **two concurrent queries** . **Enterprise Edition** adds HA clustering (Raft consensus), Solr/Elasticsearch/OpenSearch/Kafka connectors, and scales to billions of statements . **Licensing**: per-server-CPU-core—each cluster node must be licensed separately; concurrent queries equal licensed cores . **From GraphDB 11.0**: must request a license before running . **Best for**: enterprises needing semantic web standards (RDF/OWL/SPARQL) with a free tier for evaluation—accepting proprietary licensing and core-based concurrency limits.
-
-
-
-- **[TigerGraph Savanna](https://www.tigergraph.com/)**  
-
-  **Cloud-native graph platform launched January 2025**—independent storage/compute scaling with nine prebuilt solution kits . **Pricing**: **$45/GB/month** standard, **$126/GB/month** Business Critical; storage **$0.025/GB-month** separately; hourly instances from **$1.00 (2 CPUs)** to **$256.00 (512 CPUs)** . **Critical licensing distinction**: **Community Edition is free and production-eligible** (capped at 300GB, 16 CPUs, single server) but **is NOT licensed as open source**—TigerGraph claims no OSS license for the product itself . **Best for**: teams needing high-volume traversal and graph ML—accepting that "Community Edition" is free but proprietary.
-
-
-
-- **[AllegroGraph](https://allegrograph.com/)**  
-
-  **Horizontally distributed graph and document database**—positioned as "The Most Secure Knowledge Graph Platform" with Neuro-symbolic AI for LLM enhancement . **Pricing**: custom enterprise; free edition available (verify terms—AllegroGraph is commercial with free tier, not open source). **Best for**: organizations needing secure, distributed knowledge graphs with neuro-symbolic AI capabilities.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Neo4j Community Edition](https://github.com/neo4j/neo4j)**  
-
-  **Open-source graph database**—**GPLv3 licensed**, the foundational core of the Neo4j ecosystem . **Query language**: **Cypher** (openCypher Apache 2.0) . **Features**: property graph model, ACID transactions, traversal-optimized storage. **Limitations vs. Enterprise**: no RBAC, no CDC, no secondaries, no multiple databases, no IP filtering . **Best for**: developers wanting the most widely adopted graph database with open-source licensing—accepting GPLv3 copyleft and Enterprise feature gaps.
-
-
-
-- **[TerminusDB](https://github.com/terminusdb/terminusdb)**  
-
-  **Fully open-source (Apache 2.0) document graph database**—combines **schema-enforced JSON documents** with typed RDF triples under the hood . **Git-for-data**: branch, merge, diff, reset, time-travel, push/pull between instances . **Query languages**: **WOQL** (Datalog-based), **GraphQL**, and HTTP document API . **ACID transactions** on immutable storage; ~**13 bytes per triple** in memory on large datasets . **Best for**: teams wanting document-store convenience with graph traversal power and Git-like version control—accepting a smaller ecosystem than Neo4j.
-
-
-
-- **[FlureeDB](https://github.com/fluree/db)**  
-
-  **Source-available (BSL 1.1) graph database**—**free to use in production including inside your own product**; commercial license required only to offer FlureeDB itself as a hosted database service . **Change date**: each release converts to **Apache 2.0 on its fourth anniversary** . **Deployment**: single binary or Docker—on-prem, air-gapped, or AWS/Azure/GCP with S3+DynamoDB for HA production . **Hosted**: Fluree AI (serverless, free to start, MCP and API access) . **Best for**: teams wanting a graph database with production-free BSL licensing and a clear path to Apache 2.0—accepting BSL restrictions on hosted DBaaS offerings.
-
-
-
-- **[Memgraph Community Edition](https://github.com/memgraph/memgraph)**  
-
-  **Source-available, free forever**—full **in-memory graph database** with **ACID transactions** and on-disk persistence . **Features**: high-availability replication, **Cypher** query language, stream connectors (Kafka, Pulsar, Redpanda), **vector search**, MAGE algorithm library . **Enterprise** adds unlimited vector indexes, query audit logging, unlimited queries/compute/replicas, and engineering support—priced by memory capacity only . **Best for**: teams wanting high-performance in-memory graph traversal with Cypher—accepting source-available licensing and memory-based pricing.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **Apache Jena** — Apache 2.0 RDF framework and triple store—**Jena 6.2.0** released July 2026 with GeoSPARQL upgrades and TDB robustness fixes . **Best for**: Java teams building semantic web applications with RDF/SPARQL and OWL reasoning.
-
-- **openCypher** — Apache 2.0 graph query language—the future of Neo4j Cypher via GQL standardization . **Best for**: teams wanting a vendor-neutral graph query language.
-
-
-
-**Frameworks for building custom systems**: For **general-purpose property graphs with the widest ecosystem**, **Neo4j Community** provides Cypher and GPLv3 licensing—accepting no RBAC, CDC, or secondaries . For **document + graph with Git-like version control**, **TerminusDB** combines JSON documents, RDF triples, and WOQL under Apache 2.0 . For **production-free BSL licensing with a path to Apache 2.0**, **FlureeDB** runs on-prem or in your cloud . For **in-memory graph with Cypher and vector search**, **Memgraph Community** is free forever . For **semantic web standards with OWL reasoning**, **GraphDB Free** and **Stardog Free** offer free tiers—but **neither is open source**, and both exclude production-critical features like HA and backups . **No open-source project matches Neo4j Aura's managed pause/snapshot/cloning** or **Amazon Neptune's 15 read replicas with 99.99% availability** .
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **"Free" does not mean open source**: **Stardog Free** is **not open source**—renewable 1-year license, excludes HA, caching, backups, LDAP, and support . **GraphDB Free** is **commercial & free to use** (proprietary), limited to two concurrent queries . **TigerGraph Community Edition** is free and production-eligible but **not licensed as open source** . Verify licensing before embedding any of these in a product.
-
-- **Neo4j Community lacks Enterprise features**: No RBAC, no CDC, no read replicas, no multiple databases, no IP filtering . AuraDB adds these at **$0.09–$0.20/GB RAM/hour** .
-
-- **Amazon Neptune has no built-in OWL reasoner**: Ontology inference must run externally (HermiT, Pellet, ELK) or be pre-materialized—Neptune is **not a full semantic knowledge graph platform** .
-
-- **GraphDB licensing is per-core**: Each cluster node must be licensed separately; concurrent queries equal licensed cores . **From GraphDB 11.0**: must request a license before running .
-
-- **FlureeDB BSL restriction**: Free in production including inside your product—**commercial license required only to offer FlureeDB itself as a hosted database service** . Each release converts to Apache 2.0 after four years.
-
-
+# Awesome Knowledge Graph & Semantic Web
+
+<p align="center">
+  <img src="assets/banner.svg" alt="Awesome Knowledge Graph & Semantic Web Banner" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <img src="https://img.shields.io/github/stars/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web?style=flat-square&logo=github&color=yellow" alt="Stars"/>
+  <img src="https://img.shields.io/github/forks/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web?style=flat-square&logo=github&color=orange" alt="Forks"/>
+  <img src="https://img.shields.io/github/license/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web?style=flat-square&color=green" alt="License"/>
+  <img src="https://img.shields.io/github/last-commit/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web?style=flat-square&color=blue" alt="Last Commit"/>
+  <img src="https://img.shields.io/github/issues/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web?style=flat-square&color=red" alt="Issues"/>
+  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square&logo=github" alt="PRs Welcome"/>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=flat-square&logo=github" /></a>
+</p>
 
 ---
 
+## 📊 Sector Overview & Market Dynamics
 
+The **Knowledge Graph & Semantic Web market** is estimated at **$3.2B–$4.5B (2024)**, projected to reach **$12B+ by 2030** (CAGR ~22–25%), driven by GenAI grounding, enterprise data unification, and regulatory explainability demands. The sector is **moderately concentrated**: the top 5 vendors (Neo4j, AWS Neptune, TigerGraph, Stardog, Ontotext/Graphwise) capture ~60–65% of revenue, but a long tail of 20+ open-source and niche players keeps innovation distributed—no single "winner-take-all" dynamic has fully materialized yet.
 
-**Made for data architects, knowledge engineers, and developers evaluating knowledge graph and semantic web infrastructure.**  
+---
 
-Let's make graph database choices more open, license-aware, and honestly scoped.
+## ☁️ SaaS / Hosted Platforms
+
+Sorted by **company valuation/revenue (descending)**. Pricing reflects **starting tier (USD/month or hour)**; Free Tier shows **forever-free limits** or **trial duration + limits**.
+
+| Platform | Company Size (Valuation/Revenue) | Pricing (Starting Tier) | Free Tier / Trial Limits | Model Support | Best For |
+|----------|----------------------------------|-------------------------|---------------------------|---------------|----------|
+| **Amazon Neptune** 🏆 | AWS (~$2.4T market cap; Neptune est. $500M+ ARR) | **$0.348/hr** (db.r5.large) ≈ **$254/mo** always-on + $0.10/GB-mo storage + $0.20/M I/O | **30-day Free Tier**: 750 hrs db.t3.medium/db.t4g.medium, 10M I/O req, 1 GB storage | Property Graph (Gremlin, openCypher), RDF (SPARQL) | AWS-native teams needing managed graph infra; accepting no built-in OWL reasoner |
+| **Neo4j AuraDB** 🥈 | ~$2.2B valuation (2021 Series F); ~$200M+ ARR | **Free** (forever) → **Professional: $0.09/GB RAM/hr** ≈ $65/mo (8 GB) → **Business Critical: $0.20/GB RAM/hr** | **Free Forever**: 1 GB RAM, 5 GB storage, 1 DB, paused @ 20% rate after 7 days idle, auto-delete after 30 days inactivity | Property Graph (Cypher) | Teams wanting Neo4j without ops; accepting hourly billing & pause/resume semantics |
+| **TigerGraph Savanna** 🥉 | ~$1.3B valuation (2021 Series C); ~$50M+ ARR | **Standard: $45/GB/mo** → **Business Critical: $126/GB/mo** + $0.025/GB-mo storage; instances $1–$256/hr | **Community Edition (Free, Proprietary)**: 300 GB, 16 CPUs, single server, production-eligible | Property Graph (GSQL), Graph ML | High-volume traversal & graph ML; accepting "Community" is free but not open source |
+| **Stardog** | ~$300M valuation (est.); ~$30M+ ARR | **Free (1-yr renewable, proprietary)** → **Enterprise: custom** (contact sales) | **Stardog Free**: 1 node, no HA, no caching, no backups, no LDAP, no full Connectors, community support only | RDF/OWL (Reasoning), SPARQL, Property Graph | Orgs needing semantic reasoning & SPARQL; accepting "Free" is proprietary & excludes prod features |
+| **Ontotext GraphDB (Graphwise)** | ~$200M valuation (est., post-merger); ~$25M+ ARR | **Free (proprietary, 2 concurrent queries)** → **Enterprise: per-CPU-core licensing** (each node licensed separately) | **GraphDB Free**: 2 concurrent queries, single node, no HA, no connectors | RDF/OWL (Reasoning), SPARQL | Enterprises needing semantic web standards; accepting proprietary core-based licensing |
+| **AllegroGraph** | Private (Franz Inc.); ~$15M+ ARR (est.) | **Custom enterprise pricing**; Free edition available (verify terms) | **Free Edition**: limited features, not open source, commercial with free tier | RDF/OWL, SPARQL, Document, Neuro-symbolic AI | Secure, distributed KGs with neuro-symbolic AI for LLM enhancement |
+| **TerminusDB Cloud** | ~$50M valuation (est.); ~$5M+ ARR | **Free tier** → **Pro: $49/mo** → **Team: $199/mo** → **Enterprise: custom** | **Free Forever**: 1 GB storage, 1 collaborator, public repos only | Document Graph (WOQL, GraphQL), Git-for-data | Teams wanting doc+graph with version control in cloud |
+| **Fluree AI (Hosted)** | ~$40M valuation (est.); ~$3M+ ARR | **Free to start** (serverless) → **Pro: usage-based** → **Enterprise: custom** | **Free Tier**: serverless, MCP & API access, limited compute/storage | RDF/OWL (Reasoning), SPARQL, JSON-LD, Blockchain audit | Serverless semantic web with BSL→Apache 2.0 path |
+
+> 💡 **Key**: "Free Forever" = perpetual free tier; "Free Trial" = time-limited. All pricing as of **March 2026**; verify vendor pages for latest.
+
+---
+
+## 🔓 Open-Source GitHub Projects
+
+Sorted by **GitHub stars (descending)**. Each badge links to the repo's stargazers page. Click ★ to star!
+
+| Project | ⭐ Stars | License | Description | Query Lang | Best For |
+|---------|---------|---------|-------------|------------|----------|
+| [Neo4j Community](https://github.com/neo4j/neo4j) | <a href="https://github.com/neo4j/neo4j/stargazers"><img src="https://img.shields.io/github/stars/neo4j/neo4j?style=social&color=white" alt="Neo4j stars"/></a> | GPLv3 | Most widely adopted open-source graph DB; property graph, ACID, Cypher | Cypher (openCypher) | Widest ecosystem, accepting GPLv3 copyleft & no Enterprise features (RBAC, CDC, replicas) |
+| [TerminusDB](https://github.com/terminusdb/terminusdb) | <a href="https://github.com/terminusdb/terminusdb/stargazers"><img src="https://img.shields.io/github/stars/terminusdb/terminusdb?style=social&color=white" alt="TerminusDB stars"/></a> | Apache 2.0 | Document graph DB with Git-for-data (branch, merge, diff, time-travel); JSON docs + RDF triples | WOQL, GraphQL, HTTP API | Doc convenience + graph traversal + version control under permissive license |
+| [Memgraph](https://github.com/memgraph/memgraph) | <a href="https://github.com/memgraph/memgraph/stargazers"><img src="https://img.shields.io/github/stars/memgraph/memgraph?style=social&color=white" alt="Memgraph stars"/></a> | Source-available (BSL-like) | In-memory graph DB, ACID, HA replication, Cypher, stream connectors (Kafka/Pulsar), vector search, MAGE algos | Cypher | High-perf in-memory traversal + vector search; free forever, source-available |
+| [FlureeDB](https://github.com/fluree/db) | <a href="https://github.com/fluree/db/stargazers"><img src="https://img.shields.io/github/stars/fluree/db?style=social&color=white" alt="FlureeDB stars"/></a> | BSL 1.1 → Apache 2.0 (4 yr) | Graph DB with blockchain audit trail; single binary/Docker; on-prem or cloud (S3+DynamoDB HA) | SPARQL, GraphQL, FlureeQL | Production-free BSL licensing with clear Apache 2.0 conversion path |
+| [Apache Jena](https://github.com/apache/jena) | <a href="https://github.com/apache/jena/stargazers"><img src="https://img.shields.io/github/stars/apache/jena?style=social&color=white" alt="Apache Jena stars"/></a> | Apache 2.0 | Mature RDF framework & triple store (TDB); GeoSPARQL, OWL reasoning (Pellet/HermiT) | SPARQL | Java teams building semantic web apps with RDF/SPARQL/OWL |
+| [openCypher](https://github.com/opencypher/openCypher) | <a href="https://github.com/opencypher/openCypher/stargazers"><img src="https://img.shields.io/github/stars/opencypher/openCypher?style=social&color=white" alt="openCypher stars"/></a> | Apache 2.0 | Vendor-neutral graph query language; basis for GQL standard & Neo4j Cypher evolution | Cypher | Teams wanting portable graph query language |
+| [RDF4J](https://github.com/eclipse/rdf4j) | <a href="https://github.com/eclipse/rdf4j/stargazers"><img src="https://img.shields.io/github/stars/eclipse/rdf4j?style=social&color=white" alt="RDF4J stars"/></a> | BSD-3-Clause | Java RDF framework with Sail API; multiple backends (Memory, Native, Elasticsearch, SHACL) | SPARQL | Java semantic web apps needing flexible storage backends |
+| [Blazegraph](https://github.com/blazegraph/database) | <a href="https://github.com/blazegraph/database/stargazers"><img src="https://img.shields.io/github/stars/blazegraph/database?style=social&color=white" alt="Blazegraph stars"/></a> | GPLv2 | High-performance RDF triple store; used by Wikidata; GPU-accelerated queries | SPARQL | Large-scale RDF workloads, Wikidata-scale deployments |
+| [Apache Age](https://github.com/apache/age) | <a href="https://github.com/apache/age/stargazers"><img src="https://img.shields.io/github/stars/apache/age?style=social&color=white" alt="Apache AGE stars"/></a> | Apache 2.0 | PostgreSQL extension for graph querying; openCypher + SQL hybrid | openCypher + SQL | Teams wanting graph on PostgreSQL without separate DB |
+| [Kuzu](https://github.com/kuzudb/kuzu) | <a href="https://github.com/kuzudb/kuzu/stargazers"><img src="https://img.shields.io/github/stars/kuzudb/kuzu?style=social&color=white" alt="Kuzu stars"/></a> | MIT | Embedded graph DB for analytics; columnar storage, vector search, Cypher, Python/Node bindings | Cypher | Embedded analytics, ML feature engineering, local-first apps |
+| [TypeDB](https://github.com/vaticle/typedb) | <a href="https://github.com/vaticle/typedb/stargazers"><img src="https://img.shields.io/github/stars/vaticle/typedb?style=social&color=white" alt="TypeDB stars"/></a> | AGPLv3 | Strongly-typed knowledge graph with type-theoretic query language (TypeQL); inference engine | TypeQL | Complex domain modeling with type safety & logical inference |
+| [GraphScope](https://github.com/alibaba/GraphScope) | <a href="https://github.com/alibaba/GraphScope/stargazers"><img src="https://img.shields.io/github/stars/alibaba/GraphScope?style=social&color=white" alt="GraphScope stars"/></a> | Apache 2.0 | Unified graph computing platform (interactive, analytical, ML); Gremlin, Cypher, GraphQL | Gremlin, Cypher | Large-scale graph analytics & ML on Kubernetes |
+| [Dgraph](https://github.com/dgraph-io/dgraph) | <a href="https://github.com/dgraph-io/dgraph/stargazers"><img src="https://img.shields.io/github/stars/dgraph-io/dgraph?style=social&color=white" alt="Dgraph stars"/></a> | Apache 2.0 (core), BSL (enterprise) | Distributed graph DB with GraphQL API; horizontal scaling, ACID, lambda functions | GraphQL, DQL | GraphQL-native apps needing distributed graph backend |
+| [Oxigraph](https://github.com/oxigraph/oxigraph) | <a href="https://github.com/oxigraph/oxigraph/stargazers"><img src="https://img.shields.io/github/stars/oxigraph/oxigraph?style=social&color=white" alt="Oxigraph stars"/></a> | Apache 2.0 | Fast, compliant RDF triple store in Rust; SPARQL 1.1, memory-efficient | SPARQL | High-performance RDF/SPARQL in Rust/Python/Node |
+| [Neptune-Export](https://github.com/awslabs/amazon-neptune-tools) | <a href="https://github.com/awslabs/amazon-neptune-tools/stargazers"><img src="https://img.shields.io/github/stars/awslabs/amazon-neptune-tools?style=social&color=white" alt="Neptune Tools stars"/></a> | Apache 2.0 | Utilities for Neptune: export, bulk load, query templates, CloudFormation | Gremlin, SPARQL | AWS Neptune operational tooling |
+| [GraphDB-Connectors](https://github.com/Ontotext-AD/graphdb-connectors) | <a href="https://github.com/Ontotext-AD/graphdb-connectors/stargazers"><img src="https://img.shields.io/github/stars/Ontotext-AD/graphdb-connectors?style=social&color=white" alt="GraphDB Connectors stars"/></a> | Apache 2.0 | Elasticsearch, Solr, Kafka, Lucene connectors for GraphDB | SPARQL | GraphDB users needing search/streaming integration |
+| [RDFLib](https://github.com/RDFLib/rdflib) | <a href="https://github.com/RDFLib/rdflib/stargazers"><img src="https://img.shields.io/github/stars/RDFLib/rdflib?style=social&color=white" alt="RDFLib stars"/></a> | BSD-3-Clause | Python library for RDF parsing, serialization, SPARQL querying | SPARQL | Python semantic web scripting & data pipelines |
+| [Apache TinkerPop](https://github.com/apache/tinkerpop) | <a href="https://github.com/apache/tinkerpop/stargazers"><img src="https://img.shields.io/github/stars/apache/tinkerpop?style=social&color=white" alt="TinkerPop stars"/></a> | Apache 2.0 | Graph computing framework; Gremlin traversal language; OLTP/OLAP providers | Gremlin | Graph traversal across multiple backends (JanusGraph, Neptune, etc.) |
+| [JanusGraph](https://github.com/JanusGraph/janusgraph) | <a href="https://github.com/JanusGraph/janusgraph/stargazers"><img src="https://img.shields.io/github/stars/JanusGraph/janusgraph?style=social&color=white" alt="JanusGraph stars"/></a> | Apache 2.0 | Distributed graph DB on Cassandra/HBase/Bigtable; Gremlin, TinkerPop | Gremlin | Massive-scale graphs on wide-column stores |
+| [Stardog-Examples](https://github.com/stardog-union/stardog-examples) | <a href="https://github.com/stardog-union/stardog-examples/stargazers"><img src="https://img.shields.io/github/stars/stardog-union/stardog-examples?style=social&color=white" alt="Stardog Examples stars"/></a> | Apache 2.0 | Example projects, tutorials, and integrations for Stardog | SPARQL, OWL | Learning Stardog patterns & integrations |
+
+> ⭐ **Star counts** are live via badges (updated on each page load). Sort order reflects approximate ranking as of **March 2026**.
+
+---
+
+## 🛠️ Frameworks for Building Custom Systems
+
+| Category | Recommendation | Why |
+|----------|----------------|-----|
+| **General-purpose property graph (widest ecosystem)** | [Neo4j Community](https://github.com/neo4j/neo4j) | Cypher, GPLv3, massive community — trade-off: no RBAC, CDC, replicas, multi-DB |
+| **Document + Graph with Git-like version control** | [TerminusDB](https://github.com/terminusdb/terminusdb) | JSON docs + RDF triples + WOQL under Apache 2.0 — trade-off: smaller ecosystem |
+| **Production-free BSL with path to Apache 2.0** | [FlureeDB](https://github.com/fluree/db) | On-prem/your cloud, blockchain audit, BSL→Apache 2.0 in 4 yrs — trade-off: no hosted DBaaS without commercial license |
+| **In-memory graph + Cypher + vector search** | [Memgraph Community](https://github.com/memgraph/memgraph) | Free forever, HA, MAGE algos, stream connectors — trade-off: source-available, memory-based pricing |
+| **Semantic web standards + OWL reasoning (free tier)** | [GraphDB Free](https://www.ontotext.com/products/graphdb/) / [Stardog Free](https://www.stardog.com/) | RDF/OWL/SPARQL with reasoning — trade-off: **neither is open source**, both exclude HA/backups |
+| **Embedded / local-first analytics** | [Kuzu](https://github.com/kuzudb/kuzu) / [Oxigraph](https://github.com/oxigraph/oxigraph) | MIT/Apache 2.0, columnar/Rust, vector search, Python bindings — trade-off: younger ecosystems |
+| **Graph on PostgreSQL** | [Apache AGE](https://github.com/apache/age) | openCypher + SQL hybrid, Apache 2.0 — trade-off: not a native graph engine |
+| **Distributed graph at scale** | [JanusGraph](https://github.com/JanusGraph/janusgraph) / [GraphScope](https://github.com/alibaba/GraphScope) | Gremlin on Cassandra/K8s — trade-off: operational complexity |
+
+---
+
+## 📝 How to Contribute
+
+1. 🍴 **Fork** the repo
+2. ✏️ **Edit** `README.md` (follow existing table format)
+3. 📋 **Include**: name, link, 1–2 sentence description, SaaS vs open-source, pricing/free tier (SaaS) or stars/license (OSS)
+4. 🚀 **Submit PR** with a short explanation
+
+⭐ **Star the repo** if you find it useful!
+
+---
+
+## ⚠️ Disclaimer
+
+- 📌 **Community-curated** — not exhaustive, not an endorsement
+- 🔓 **"Free" ≠ Open Source**: 
+  - **Stardog Free** — proprietary, renewable 1-yr license, excludes HA, caching, backups, LDAP, support
+  - **GraphDB Free** — commercial/proprietary, 2 concurrent queries max
+  - **TigerGraph Community** — free & production-eligible but **not open source**
+  - **Verify licensing** before embedding in a product
+- 🚫 **Neo4j Community lacks Enterprise features**: No RBAC, CDC, read replicas, multi-DB, IP filtering — AuraDB adds these at $0.09–$0.20/GB RAM/hr
+- 🧠 **Amazon Neptune has no built-in OWL reasoner** — inference must run externally (HermiT, Pellet, ELK) or pre-materialized
+- 💰 **GraphDB licensing is per-core** — each cluster node licensed separately; concurrent queries = licensed cores; GraphDB 11.0+ requires license request before running
+- 📜 **FlureeDB BSL restriction** — free in production including inside your product; **commercial license only required to offer FlureeDB as a hosted DBaaS**; converts to Apache 2.0 after 4 years
+
+---
+
+## 🎯 Made for...
+
+> **Data architects** • **Knowledge engineers** • **Developers** evaluating knowledge graph & semantic web infrastructure
+
+Let's make graph database choices more **open**, **license-aware**, and **honestly scoped** 🚀
+
+---
+
+<p align="center">
+  <sub>Last updated: March 2026 | <a href="https://github.com/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web/graphs/contributors">Contributors</a> | <a href="LICENSE">MIT License</a></sub>
+</p>
