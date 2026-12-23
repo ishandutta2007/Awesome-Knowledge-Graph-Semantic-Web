@@ -45,9 +45,9 @@ Sorted by **company valuation/revenue (descending)**. Pricing reflects **startin
 
 ## 🔓 Open-Source GitHub Projects
 
-Sorted by **GitHub stars (descending)**. Each badge links to the repo's stargazers page. Click ★ to star!
+Sorted by **GitHub_Stars (descending)**. Each badge links to the repo's stargazers page. Click ★ to star!
 
-| Project | ⭐ Stars | License | Description | Query Lang | Best For |
+| Project | ⭐ GitHub_Stars | License | Description | Query Lang | Best For |
 |---------|---------|---------|-------------|------------|----------|
 | [Neo4j Community](https://github.com/neo4j/neo4j) | <a href="https://github.com/neo4j/neo4j/stargazers"><img src="https://img.shields.io/github/stars/neo4j/neo4j?style=social&color=white" alt="Neo4j stars"/></a> | GPLv3 | Most widely adopted open-source graph DB; property graph, ACID, Cypher | Cypher (openCypher) | Widest ecosystem, accepting GPLv3 copyleft & no Enterprise features (RBAC, CDC, replicas) |
 | [TerminusDB](https://github.com/terminusdb/terminusdb) | <a href="https://github.com/terminusdb/terminusdb/stargazers"><img src="https://img.shields.io/github/stars/terminusdb/terminusdb?style=social&color=white" alt="TerminusDB stars"/></a> | Apache 2.0 | Document graph DB with Git-for-data (branch, merge, diff, time-travel); JSON docs + RDF triples | WOQL, GraphQL, HTTP API | Doc convenience + graph traversal + version control under permissive license |
@@ -70,7 +70,7 @@ Sorted by **GitHub stars (descending)**. Each badge links to the repo's stargaze
 | [JanusGraph](https://github.com/JanusGraph/janusgraph) | <a href="https://github.com/JanusGraph/janusgraph/stargazers"><img src="https://img.shields.io/github/stars/JanusGraph/janusgraph?style=social&color=white" alt="JanusGraph stars"/></a> | Apache 2.0 | Distributed graph DB on Cassandra/HBase/Bigtable; Gremlin, TinkerPop | Gremlin | Massive-scale graphs on wide-column stores |
 | [Stardog-Examples](https://github.com/stardog-union/stardog-examples) | <a href="https://github.com/stardog-union/stardog-examples/stargazers"><img src="https://img.shields.io/github/stars/stardog-union/stardog-examples?style=social&color=white" alt="Stardog Examples stars"/></a> | Apache 2.0 | Example projects, tutorials, and integrations for Stardog | SPARQL, OWL | Learning Stardog patterns & integrations |
 
-> ⭐ **Star counts** are live via badges (updated on each page load). Sort order reflects approximate ranking as of **March 2026**.
+> ⭐ **Stars_Counts** are live via badges (updated on each page load). Sort order reflects approximate ranking as of **March 2026**.
 
 ---
 
