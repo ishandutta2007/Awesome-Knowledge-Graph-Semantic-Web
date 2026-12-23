@@ -123,6 +123,26 @@ Let's make graph database choices more **open**, **license-aware**, and **honest
 
 ---
 
+## 💖 Support
+
+If you find this curated list helpful, please consider:
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** and contributing improvements
+- 📢 **Sharing** with colleagues and on social media
+- ☕ **Buying a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007) — every bit helps maintain and expand this resource!
+
+Thank you for your support! 🙏
+
+---
+
+## 📈 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web&type=date&legend=top-left)
+
+---
+
 <p align="center">
   <sub>Last updated: March 2026 | <a href="https://github.com/ishandutta2007/Awesome-Knowledge-Graph-Semantic-Web/graphs/contributors">Contributors</a> | <a href="LICENSE">MIT License</a></sub>
 </p>
