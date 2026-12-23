@@ -121,12 +121,12 @@
   
   <!-- Title - FOREGROUND -->
   <text x="600" y="130" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" fill="url(#titleGradient)" letter-spacing="-0.5px">
-    Awesome Knowledge Graph & Semantic Web
+    Awesome Knowledge Graph &amp; Semantic Web
   </text>
   
   <!-- Subtitle - FOREGROUND -->
   <text x="600" y="175" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="url(#subtitleGradient)">
-    Curated SaaS Platforms & Open-Source Projects for Graph Databases, RDF Triple Stores & Knowledge Graphs
+    Curated SaaS Platforms &amp; Open-Source Projects for Graph Databases, RDF Triple Stores &amp; Knowledge Graphs
   </text>
   
   <!-- Bottom accent line -->
